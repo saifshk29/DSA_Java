@@ -156,6 +156,41 @@ public class ArrayOperations {
         System.out.print("The total sub arrays are :"+tot_SA);
     }
 
+    //Print the sum of each sub array & find the max n min in those sums
+    public static void subArray_1(int nums[]){
+        int max = Integer.MIN_VALUE;
+        int min = Integer.MAX_VALUE;
+        //first loop to define start
+        for(int i=0;i<nums.length;i++){
+            int first = i;
+            //second loop to define the end -> which will go from that number till the end of the array
+            for(int j=i;j<nums.length;j++){
+                //define the last element
+                int sum = 0;
+                int last = j;
+                //Now we have the first and the last element for the subarray -> now we run another loop to print those
+                System.out.print("[");
+                for(int k=first;k<=last;k++){
+                    System.out.print(nums[k]+" ");
+                    sum += nums[k];
+                }
+                    if(sum>max){
+                        max = sum;
+                    }
+                    if(sum<min){
+                        min = sum;
+                    }
+                    System.out.print("]");
+                    System.out.println("Sum of sub array :"+sum);
+                    
+
+            }
+            System.out.println();
+        }
+        System.out.println("The max sum of sub arrays is :"+max);
+        System.out.println("The min sum of sub arrays is :"+min);
+    }
+
     public static void main(String args[]){
         // --- 1. Array Input & Percentage Calculation ---
         // int marks[] = new int[50];
@@ -212,7 +247,8 @@ public class ArrayOperations {
         int nums[] = {2,4,6,8,10};
         // revArray(nums);
         //pairs(nums);
-        subArrays(nums);
+        // subArrays(nums);
+        subArray_1(nums);
 
     }
 }
