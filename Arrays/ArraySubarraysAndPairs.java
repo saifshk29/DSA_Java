@@ -74,10 +74,116 @@ public class ArraySubarraysAndPairs {
         System.out.print("The total sub arrays are :"+tot_SA);
     }
 
+    /**
+     * Prints each subarray along with its sum, and tracks the maximum and minimum subarray sums.
+     * Time Complexity: O(n^3)
+     */
+    //Print the sum of each sub array & find the max n min in those sums
+    public static void subArray_1(int nums[]){
+        int max = Integer.MIN_VALUE;
+        int min = Integer.MAX_VALUE;
+        //first loop to define start
+        for(int i=0;i<nums.length;i++){
+            int first = i;
+            //second loop to define the end -> which will go from that number till the end of the array
+            for(int j=i;j<nums.length;j++){
+                //define the last element
+                int sum = 0;
+                int last = j;
+                //Now we have the first and the last element for the subarray -> now we run another loop to print those
+                System.out.print("[");
+                for(int k=first;k<=last;k++){
+                    System.out.print(nums[k]+" ");
+                    sum += nums[k];
+                }
+                    if(sum>max){
+                        max = sum;
+                    }
+                    if(sum<min){
+                        min = sum;
+                    }
+                    System.out.print("]");
+                    System.out.println("Sum of sub array :"+sum);
+                    
+
+            }
+            System.out.println();
+        }
+        System.out.println("The max sum of sub arrays is :"+max);
+        System.out.println("The min sum of sub arrays is :"+min);
+    }
+
+    //Prefix Sub Arrays Maximum Sum O(n^2)
+    public static void subarray_Prefix(int nums[]){
+        //In this we calculate the sum of the elements from i to i - 1 
+        //i = 1
+        // prefix[i] = prefix[i-1] + nums[i];
+        //start is the starting element of that sub array and end is the ending element
+        //so the sum of any array would be prefix[end] - prefix[start-1] 
+        int prefix[] = new int[nums.length];
+        int max = Integer.MIN_VALUE;
+        int sum = 0;
+        prefix[0] = nums[0]; 
+        //define the prefix array
+        for(int i=1;i<prefix.length;i++){
+            prefix[i] = prefix[i-1] + nums[i];
+        }
+        //now we define the start and the end element of the subarray
+        for(int i=0;i<nums.length;i++){
+            int start = i;
+            //now we define the end element of the subarray
+            for(int j=i;j<nums.length;j++){
+                int end = j;
+                sum = start == 0 ? prefix[end] : prefix[end] - prefix[start - 1];
+                if(sum > max){
+                    max = sum;
+                }
+            }
+        }
+        System.out.println("The maximum sum of any subarray is: "+max);
+    }
+    
+    public static void maxKadanes(int nums[]){
+        //we calculate the sum of the elements from i=0 to i<length
+        //whenever the value of sum < 0 , then we make the sum = 0;
+        int max = Integer.MIN_VALUE;
+        int sum = 0;
+        int count =0;
+        boolean all_negative = false;
+        //check if all the numbers in the array are -ve or not
+        for(int i=0;i<nums.length;i++){
+            if(nums[i] < 0){
+                count++;
+            }
+            max = Math.max(nums[i],max);
+        }
+        if(count == nums.length){
+            all_negative = true;
+        }
+        if(!all_negative){
+            //calculating the sum
+            for(int i=0;i<nums.length;i++){
+                sum += nums[i];
+                if(sum < 0){
+                    sum = 0;
+                }
+                max = Math.max(sum,max);
+            }
+            System.out.println("The maximum sum of the subarray is: "+max);
+        }else{
+            System.out.println("The maximum sum of the subarray is: "+max);
+        }
+        
+    }
+
     public static void main(String args[]){
         int nums[] = {2,4,6,8,10};
+        int nums1[] = {-2,-3,4,-1,-2,1,5,-3};
         // revArray(nums);
-        //pairs(nums);
-        subArrays(nums);
+        // pairs(nums);
+        // subArrays(nums);
+        // subArray_1(nums);
+        subarray_Prefix(nums);
+        maxKadanes(nums1);
     }
 }
